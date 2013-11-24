@@ -46,18 +46,17 @@ Nous sommes d'accords pour dire qu'il faut dans un premier temps updater tout le
 
 Nous devons par consequent nous y prendre ainsi
 Updater chaque component pour chaque entite :
-`
-    for (auto &component : allPossibleComponentInOrderOfPriority)
-    {
-        for (auto &e : entities)
-        {
-            if (e.hasComponent())
-            {
-                e.updateComponent(component);
-            }
-        }
-    }
-`
+
+	for (auto &component : allPossibleComponentInOrderOfPriority)
+	{
+		for (auto &e : entities)
+		{
+			if (e.hasComponent())
+			{
+				e.updateComponent(component);
+			}
+		}
+	}
 
 Si nous updatons tout les components de chaques entites nos detections de collisions serons biaisees car nous pourrions detecter une collision avec une entite qui n'a pas encore ete updatee.
 
@@ -79,5 +78,4 @@ Ainsi, dans une telle architecture ECSB, tout se resume a ordonner les systeme d
 - System de resolution des collisions
 - System de draw pour les elements 3D
 - System de draw pour les elements 2D, GUI etc
-
 
