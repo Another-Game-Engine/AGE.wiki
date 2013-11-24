@@ -5,10 +5,6 @@ Je propose que l'on se serve de cette page pour discuter de l'architecture gener
 Une archi Entity Component (on l'ecrira EC) place les methodes, et l'update au sein de components.
 Une archi Entity Component System Based (on l'ecrira ECSB) considere les components comme de simples data structures, contenant des donnees, sans methodes ou fonction d'update. Les systemes se chargent de traiter le entites qui rassemblent les components necessaires.
 
-## EC
-### Point positifs
-### Points negatifs
-
 ## ECSB
 Les entites ne sont qu'un sac de components.
 Les components ne sont qu'un sac de donnees.
@@ -17,4 +13,42 @@ Les systemes se chargent de traiter les donnees des components.
 Les systemes on de pre-requis : ils ne traitent que les entites qui reunissent X component de Y types. Par exemple, le system `VelocitySystem` ne traitera que les entites ayant au moins un component `Velocity`. Le system `CollisionResponse` se servira lui aussi du component `Velocity` pour calculer la reponse de collision par exemple.
 
 Ce type d'architecture se base sur le postula selon lequel :
-Ce n'est pas un aspect de l'objet qui defini son comportement, mais les multiples aspects de celui-ci (plusieurs components)
+Ce n'est pas un aspect de l'objet qui defini son comportement, mais les multiples aspects de celui-ci (plusieurs components). Par exemple si la velocite est un component, pourra en decouler plusieurs comportement en association avec d'autres components :
+- Velocite + position -> deplacement
+- Velocite + son -> son (exemple un moteur de voiture qui ne fera pas le meme son en fonction de la vitesse)
+- Velocite + damage + collider -> dommage effectue lors d'une collision
+- etc etc
+
+Nous comprenons donc bien que le component ne dicte pas le comportement mais que c'est les differentes combinaisons de components qui definirons le comportement final de l'objet.
+
+Ce sont les sytemes qui definissent les comportements.
+
+Si nous prenons l'exemple de Unity3D qui ressemble beaucoup plus (du moins dans son utilisation - je ne sais pas ce qu'il y a exactement derriere) a une EC qu'a une ECSB, les scripts sont des components. Les components vont donc definir le comportement de l'objet auquels ils appartiennent.
+Nous trouverons donc souvent dans un script Unity `gameObject.getComponent<ComponentName>()->doIt();`.
+Si l'objet en question n'a pas de component `ComponentName`, l'appelle de cette fonction ne sert a rien.
+
+Imaginons que nous ayons jeu dans lequel la scene peu changer du tout au tout (ex : salle avec gravite -> faille dans la salle, l'air s'en echappe et nous nous retrouvons dans l'espace), il faudra dynamiquement retire les component script de tout les objets ayant un comportement precis dans le milieu "navette spaciale" pour les remplacer par des components script decrivant leur comportement dans l'espace.
+Prenons un autre exemple : imaginons un jeu inspire de Fez, avec un vu 2D du monde et des passages en 3D. Si les components dictent les regles d'affichages, il faudra modifier ces derniers a chaque passage de type de rendu (oui oui, c'est pas vraiment un bon exemple, c'est surtout des modifs dans la camera etc).
+
+Si l'on se place d'un point de vu ECSB. Nous ne modifions jamais les components, mais les regles qui dictent comportements.
+
+Un autre probleme de l'approche EC est l'ordre d'update des components.
+Si l'on decide de traiter les components dans cet ordre par exemple :
+- Update de la velocite
+- Update de la rotation
+- Update du scale
+- Update de l'animation
+- Draw
+
+Nous avons deux choix :
+Updater chaque component pour chaque entite :
+    for (auto &component : allPossibleComponentInOrderOfPriority)
+    {
+        for (auto &e : entities)
+        {
+if (e.hasComponent())
+        }
+    }
+
+Nous pourrions opposer a l'architecture ECSB : "Comment les sytemes peuvent avoir connaissance des entites a traiter et celle a ne pas traiter ? Chaque systeme itere sur toute la liste des entites et regarde une par une si il peut les traiter ? Cela fait un nombre d'iteration enorme !!! Si il y a 20 systeme et 1000 entites, nous montont a 20 000 iterations par update !!!"
+
