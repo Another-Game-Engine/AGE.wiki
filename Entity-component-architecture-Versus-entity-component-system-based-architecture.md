@@ -38,17 +38,29 @@ Si l'on decide de traiter les components dans cet ordre par exemple :
 - Update de la rotation
 - Update du scale
 - Update de l'animation
+- Detection des collisions
+- Resolution des collisions
 - Draw
 
-Nous avons deux choix :
+Nous sommes d'accords pour dire qu'il faut dans un premier temps updater tout les components susceptible de modifier la position, la taille et la rotation de l'objet avant de proceder a la detection et resolution des collisions.
+
+Nous devons par consequent nous y prendre ainsi
 Updater chaque component pour chaque entite :
     for (auto &component : allPossibleComponentInOrderOfPriority)
     {
         for (auto &e : entities)
         {
-if (e.hasComponent())
+            if (e.hasComponent())
+            {
+                e.updateComponent(component);
+            }
         }
     }
 
-Nous pourrions opposer a l'architecture ECSB : "Comment les sytemes peuvent avoir connaissance des entites a traiter et celle a ne pas traiter ? Chaque systeme itere sur toute la liste des entites et regarde une par une si il peut les traiter ? Cela fait un nombre d'iteration enorme !!! Si il y a 20 systeme et 1000 entites, nous montont a 20 000 iterations par update !!!"
+Si nous updatons tout les components de chaques entites nos detections de collisions serons biaisees car nous pourrions detecter une collision avec une entite qui n'a pas encore ete updatee.
+
+Vous pourriez me faire remarquer que l'exemple des collisions en est un mauvais, car il vous semble mauvais de considerer la gestion des collisions dans un component. Que cette derniere est gere par le game engine a un moment X de la boucle d'update, apres avoir updater chaque position.
+Je vous repondrais a cela qu'un etat de gestion des comportements de entites detache des components n'est rien d'autre qu'un systeme.
+
+Nous pourrions opposer a l'architecture ECSB : "Comment les sytemes peuvent avoir connaissance des entites a traiter et celles a ne pas traiter ? Chaque systeme itere sur toute la liste des entites et regarde une par une si il peut les traiter ? Cela fait un nombre d'iteration enorme !!! Si il y a 20 systemes et 1000 entites, nous montont a 20 000 iterations par update !!!"
 
