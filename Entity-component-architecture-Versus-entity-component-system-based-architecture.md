@@ -46,6 +46,7 @@ Nous sommes d'accords pour dire qu'il faut dans un premier temps updater tout le
 
 Nous devons par consequent nous y prendre ainsi
 Updater chaque component pour chaque entite :
+`
     for (auto &component : allPossibleComponentInOrderOfPriority)
     {
         for (auto &e : entities)
@@ -56,6 +57,7 @@ Updater chaque component pour chaque entite :
             }
         }
     }
+`
 
 Si nous updatons tout les components de chaques entites nos detections de collisions serons biaisees car nous pourrions detecter une collision avec une entite qui n'a pas encore ete updatee.
 
