@@ -64,3 +64,18 @@ Je vous repondrais a cela qu'un etat de gestion des comportements de entites det
 
 Nous pourrions opposer a l'architecture ECSB : "Comment les sytemes peuvent avoir connaissance des entites a traiter et celles a ne pas traiter ? Chaque systeme itere sur toute la liste des entites et regarde une par une si il peut les traiter ? Cela fait un nombre d'iteration enorme !!! Si il y a 20 systemes et 1000 entites, nous montont a 20 000 iterations par update !!!"
 
+Certe, mais il existe des techniques nous permettant d'eviter ce genre de probleme.
+Par exemple en utilisant un system de publier/subscriber.
+Les systemes subscribe aux events "entite X ajoute le component Y" pour les components qui les interesse. Si l'entite X rassemble tout les component necessaire au systeme, il l'ajoute a sa liste d'entite a traiter. Inversement pour les component retires.
+
+Ainsi, dans une telle architecture ECSB, tout se resume a ordonner les systeme dans le bon ordre exemple (exemple a l arrache) :
+- System d'update des velocites
+- System d'update des rotations
+- System d'update des scales
+- System de partitionnement de l'espace
+- System de detection des collisions
+- System de resolution des collisions
+- System de draw pour les elements 3D
+- System de draw pour les elements 2D, GUI etc
+
+
