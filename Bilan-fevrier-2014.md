@@ -68,6 +68,18 @@ L'architecture a ete concue de maniere a etre la plus optimisee possible. Il res
 
 ## Ce qui a ete fait
 
+Plusieurs optimisation géré par OpenGL on été mis en place : UBO, VBO, VAO, FBO.
+Un système de vertex manager permettant certaine optimisation au niveau de la mémoire.
+Plusieurs Shaders on était mis en place comme celui de light, de bump mapping et de normal mapping ect.
+
+
 ## Les problemes rencontres
 
+Difficulté de debugage au niveau des shaders
+
 ## Ce qu'il reste a faire
+
+Finir le shader de shadow mapping, et la gestion des lights en Tile Foward rendering.
+Retravailler la pipeline de rendu.
+Gestion des animations.
+Faire une surcouche au niveau de la gestion des Shader
